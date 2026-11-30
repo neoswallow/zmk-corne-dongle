@@ -1,48 +1,81 @@
 manifest:
+  version: 1.2
+  defaults:
+    remote: cormoran
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
-    - name: gpeye
-      url-base: https://github.com/GPeye
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
     - name: tokyo2006
       url-base: https://github.com/tokyo2006
-    - name: englmaxi
-      url-base: https://github.com/englmaxi
   # All revisions are pinned to commit SHAs so builds are reproducible.
   # The comment on each line is the branch/tag the SHA was taken from.
   # To update a dependency, look up the new SHA with:
   #   git ls-remote https://github.com/<owner>/<repo>.git <branch-or-tag>
+  # Projects listed here take precedence over the same projects pulled in by
+  # an `import:` (e.g. runtime-input-processor imports custom-settings@main),
+  # so everything below stays pinned.
   projects:
     - name: zmk
       remote: cormoran
-      revision: 4493783ef88ce2e653bf8217c92ee17140df71e3 # v0.3-branch+dya
+      revision: e5c9b6915b56801193e359dd9bad4a167ce0d1b8 # main+dya
       import: app/west.yml
+      clone-depth: 1
+    - name: zephyr
+      remote: cormoran
+      revision: 63363d92c475ad203b35e9047cef7ecd8706a6fc # v4.1.0+zmk-fixes+nrf-half-duplex-uart
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
+          - chre
+
+    # ---- DYA Studio feature modules ----
     - name: zmk-behavior-runtime-sensor-rotate
-      remote: cormoran
-      revision: 3bbd99204671d6a7d539960389a4535f333c3c22 # tag zmk-v0.3.0.0
+      revision: 8b1125ed676c1f5e14145d217984f33d0ebdcef4 # main
+      import: true
     - name: zmk-module-ble-management
-      remote: cormoran
-      revision: 851661cd21f2aded8ec649da86e01a207dc4b973 # tag zmk-v0.3.0.0
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4 # main
+      import: true
     - name: zmk-module-battery-history
-      remote: cormoran
       revision: 307755dd2ad4d320e14de162e8e5ef018f29d929 # main
     - name: zmk-module-settings-rpc
-      remote: cormoran
-      revision: ad1c995cf910ca989ecd6352a1d0b41ccb18362c # tag zmk-v0.3.0.0
+      revision: 78f86df9e6c5edaf57bef3ccbd7f360cfdf49291 # main
+      import: true
     - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: dbf92f764de8b6ffd60bf5850514302875fe2570 # tag zmk-v0.3.0.0
-    - name: hammerbeam-slideshow
-      remote: gpeye
-      revision: 9c16436efa4c87d19e2e4558927969c7ddd5851d # main
+      revision: decf628d7ce5ed95b520c650824c28ea9de649c1 # main
+      import: true
+    - name: zmk-feature-custom-settings
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f # main
+      import: true
+
+    # ---- Display ----
     - name: prospector-zmk-module
       remote: tokyo2006
       # Pinned to main as of 2026-09-20 (last version upstream built successfully).
       # main moved to LVGL 9 / newer ZMK in Nov 2026 and no longer builds on v0.3.
       # Not used by any build target in build.yaml (prospector_adapter is commented out).
       revision: 1bf7f6a806ffb2ddcebc411a6b906dfedddcecf1 # main @ 2026-09-20
+    # 4.1 / LVGL 9 port of the dongle status screen (central-side OLED).
     - name: zmk-dongle-display
-      remote: englmaxi
-      revision: 0ffbec325d58b8a3810cd602d06ca636999ab7ec # v0.3
+      remote: tokyo2006
+      revision: 93098bde04cbebba0a983fae3aa2e0d5c23914a8 # main
   self:
     path: config

@@ -10,27 +10,28 @@
 #
 #   Either mode:    settings_reset  -> flash first when switching modes or re-pairing
 include:
-#  - board: nice_nano_v2
+# Needs a ZMK 4.1 / LVGL 9 build of prospector-zmk-module before re-enabling.
+#  - board: nice_nano//zmk
 #    shield: eyeslash_corne_central_dongle prospector_adapter
 #    snippet: studio-rpc-usb-uart
 #    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
 #     artifact-name: eyeslash_corne_central_dongle
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: eyeslash_corne_central_dongle dongle_display
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: eyeslash_corne_central_dongle_oled
-  - board: nice_nano_v2
-    shield: eyeslash_corne_peripheral_left nice_view_custom
+  - board: nice_nano//zmk
+    shield: eyeslash_corne_peripheral_left nice_view
     artifact-name: eyeslash_corne_peripheral_left
-  - board: nice_nano_v2
-    shield: eyeslash_corne_peripheral_right nice_view_custom
+  - board: nice_nano//zmk
+    shield: eyeslash_corne_peripheral_right nice_view
     artifact-name: eyeslash_corne_peripheral_right
-  - board: nice_nano_v2
-    shield: eyeslash_corne_central_left nice_view_custom
+  - board: nice_nano//zmk
+    shield: eyeslash_corne_central_left nice_view
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: eyeslash_corne_central_left_no_dongle
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: settings_reset
     artifact-name: settings_reset

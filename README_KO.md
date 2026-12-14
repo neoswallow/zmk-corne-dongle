@@ -8,8 +8,18 @@
 
 키보드 제작자의 업데이트 내역입니다.
 
+- 2026/11/29
+  1. 펌웨어를 **ZMK 4.1**(`cormoran/zmk#main+dya` + Zephyr 4.1)로 업그레이드했고, DYA Studio 프로토콜도 함께 업데이트했습니다.
+  2. **모든 보드를 함께 플래싱하세요**: 동글, 왼쪽, 오른쪽. 4.1의 분할 프로토콜은 이전 0.3 펌웨어와 호환되지 않아서 일부만 플래싱하면 연결되지 않습니다.
+  3. 플래싱 순서: 모든 보드에 먼저 `settings_reset`을 한 번 플래싱해 기존 페어링을 지운 뒤, 해당 펌웨어를 플래싱합니다.
+     - 동글: `eyeslash_corne_central_dongle_oled.uf2`
+     - 왼쪽: `eyeslash_corne_peripheral_left.uf2` (동글 없이 사용할 때: `eyeslash_corne_central_left_no_dongle.uf2`)
+     - 오른쪽: `eyeslash_corne_peripheral_right.uf2`
+  4. 양쪽 nice!view 화면이 서드파티 애니메이션 화면에서 ZMK 기본 상태 화면으로 바뀌었습니다(기존 애니메이션은 이전 ZMK만 지원). 레이어, 배터리, 연결 상태 표시는 그대로입니다.
+  5. 키, 인코더, RGB 효과, 백라이트, DYA Studio 키 변경 기능은 그대로입니다.
 - 2026/06/22
-  1. DYA STUDIO로 키 변경을 지원합니다. 중국어 사용자는 판매자에게 연락해 중국어판 DYA STUDIO 설치 파일을 받으세요. 이 PC 소프트웨어는 ZMK Studio보다 키 변경 기능이 더 좋습니다. 웹사이트: https://studio.dya.cormoran.works/
+  1. DYA STUDIO로 키 변경을 지원합니다. 중국어 사용자는 판매자에게 연락해 중국어판 설치 파일을 받으세요. 이 PC 소프트웨어는 ZMK Studio보다 키 변경 기능이 더 좋습니다.
+     웹사이트: https://studio.dya.cormoran.works/
 - 2024/12/21
   1. zmk-studio 지원 추가 (왼쪽 키보드만 다시 플래싱하면 사용 가능).
 - 2024/10/24
